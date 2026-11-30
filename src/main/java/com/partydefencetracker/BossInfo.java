@@ -9,7 +9,7 @@ enum BossInfo
 	AKKHA("Akkha", 80, 100, 0),
 	AKKHAS_SHADOW("Akkha's Shadow", 30, 100, 0),
 	ALCHEMICAL_HYDRA("Alchemical Hydra", 100, 260, 0),
-	ARCHIVE_GUARGIAND("Archive Guardian", 260, 250, 156),
+	ARCHIVE_GUARDIAN("Archive Guardian", 260, 250, 156),
 	ARTIO("Artio", 150, 90, 0),
 	BA_BA("Ba-Ba", 80, 100, 60),
 	BORK("Bork", 300, 90, 180),
