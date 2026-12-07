@@ -46,6 +46,7 @@ enum BossInfo
 	NEX("Nex", 260, 230, 0),
 	NYLOCAS_VASILIAS("Nylocas Vasilias", 50, 50, 0),
 	OBELISK("<col=00ffff>Obelisk</col>", 100, 100, 60),
+	OCELLUS("Ocellus", 215, 350, 129), //Has a couple of special cases, P3 Ocellus has 250 defence and 300 Magic, resets to 166 Defence at P4
 	PESTILENT_BLOAT("Pestilent Bloat", 100, 150, 0),
 	PHANTOM_MUSPAH("Phantom Muspah", 200, 150, 0), //180 shielded
 	SARACHNIS("Sarachnis", 150, 150, 0),
