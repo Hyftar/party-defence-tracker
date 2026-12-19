@@ -46,10 +46,10 @@ enum BossInfo
 	NEX("Nex", 260, 230, 0),
 	NYLOCAS_VASILIAS("Nylocas Vasilias", 50, 50, 0),
 	OBELISK("<col=00ffff>Obelisk</col>", 100, 100, 60),
-	OCELLUS("Ocellus", 215, 350, 129), //Has a couple of special cases, P3 Ocellus has 250 defence and 300 Magic, resets to 166 Defence at P4
+	OCELLUS("Ocellus", 215, 350, 129), // Has a couple of special cases, P3 Ocellus has 250 defence and 300 Magic, resets to 166 Defence at P4
 	OCELLUS_P3("Ocellus", 250, 300, 150),
 	PESTILENT_BLOAT("Pestilent Bloat", 100, 150, 0),
-	PHANTOM_MUSPAH("Phantom Muspah", 200, 150, 0), //180 shielded
+	PHANTOM_MUSPAH("Phantom Muspah", 200, 150, 0), // 180 shielded
 	SARACHNIS("Sarachnis", 150, 150, 0),
 	SCORPIA("Scorpia", 180, 1, 0),
 	SKELETAL_MYSTIC("Skeletal Mystic", 187, 140, 0),
@@ -58,9 +58,9 @@ enum BossInfo
 	SPINDEL("Spindel", 225, 235, 0),
 	TEKTON("Tekton", 205, 205, 0),
 	TEKTON_ENRAGED("Tekton (enraged)", 205, 205, 0),
-	THE_BLADE("<col=00ffff>The Blade</col>", 250, 220, 0), //Ocellus P2 
+	THE_BLADE("<col=00ffff>The Blade</col>", 250, 220, 0), // Ocellus P2
 	THE_MAIDEN_OF_SUGADINTI("The Maiden of Sugadinti", 200, 350, 0),
-	THE_SMORKS("The Smorks", 220, 90, 0),
+	THE_SMORKS("The Smorks", 220, 185, 0),
 	TUMEKENS_WARDEN("Tumeken's Warden", 150, 190, 120),
 	TZKAL_ZUK("TzKal-Zuk", 260, 150, 0),
 	TZTOK_JAD("TzTok-Jad", 480, 480, 0),
