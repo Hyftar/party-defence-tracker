@@ -698,7 +698,7 @@ public class DefenceTrackerPlugin extends Plugin
 			case DARKLIGHT:
 				if (hit > 0)
 				{
-					if (boss.equalsIgnoreCase("K'ril Tsutsaroth") || boss.equalsIgnoreCase("Abyssal Sire") || boss.equalsIgnoreCase("Yama"))
+					if (boss.equalsIgnoreCase("K'ril Tsutsaroth") || boss.equalsIgnoreCase("Abyssal Sire") || boss.equalsIgnoreCase("Yama") || boss.equalsIgnoreCase("Ocellus"))
 					{
 						bossDef -= getBaseDef() * .10;
 					}
@@ -711,7 +711,7 @@ public class DefenceTrackerPlugin extends Plugin
 			case EMBERLIGHT:
 				if (hit > 0)
 				{
-					if (boss.equalsIgnoreCase("K'ril Tsutsaroth") || boss.equalsIgnoreCase("Abyssal Sire") || boss.equalsIgnoreCase("Yama"))
+					if (boss.equalsIgnoreCase("K'ril Tsutsaroth") || boss.equalsIgnoreCase("Abyssal Sire") || boss.equalsIgnoreCase("Yama") || boss.equalsIgnoreCase("Ocellus"))
 					{
 						bossDef -= getBaseDef() * .15;
 					}
