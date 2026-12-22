@@ -613,8 +613,6 @@ public class DefenceTrackerPlugin extends Plugin
 		}
 	}
 
-
-
 	@Subscribe
 	protected void onGameStateChanged(GameStateChanged e)
 	{
@@ -625,7 +623,7 @@ public class DefenceTrackerPlugin extends Plugin
 	{
 		boss = bossName;
 		bossIndex = index;
-		bossDef = BossInfo.getBaseDefence(boss);
+		bossDef = getBaseDef();
 
 		if (boss.equalsIgnoreCase("Xarpus") && hmXarpus)
 		{
@@ -650,7 +648,7 @@ public class DefenceTrackerPlugin extends Plugin
 
 	private int getScaledMagicLevel()
 	{
-		int scaledMagicLevel = (int) BossInfo.getBaseMagic(boss);
+		int scaledMagicLevel = (int) getBaseMagic();
 		if (coxBosses.contains(boss))
 		{
 			int partySize = getCoxPartySize();
@@ -721,26 +719,26 @@ public class DefenceTrackerPlugin extends Plugin
 			case DARKLIGHT:
 				if (hit > 0)
 				{
-					if (boss.equalsIgnoreCase("K'ril Tsutsaroth") || boss.equalsIgnoreCase("Abyssal Sire") || boss.equalsIgnoreCase("Yama"))
+					if (boss.equalsIgnoreCase("K'ril Tsutsaroth") || boss.equalsIgnoreCase("Abyssal Sire") || boss.equalsIgnoreCase("Yama") || boss.equalsIgnoreCase("Ocellus"))
 					{
-						bossDef -= BossInfo.getBaseDefence(boss) * .10;
+						bossDef -= getBaseDef() * .10;
 					}
 					else
 					{
-						bossDef -= BossInfo.getBaseDefence(boss) * .05;
+						bossDef -= getBaseDef() * .05;
 					}
 				}
 				break;
 			case EMBERLIGHT:
 				if (hit > 0)
 				{
-					if (boss.equalsIgnoreCase("K'ril Tsutsaroth") || boss.equalsIgnoreCase("Abyssal Sire") || boss.equalsIgnoreCase("Yama"))
+					if (boss.equalsIgnoreCase("K'ril Tsutsaroth") || boss.equalsIgnoreCase("Abyssal Sire") || boss.equalsIgnoreCase("Yama") || boss.equalsIgnoreCase("Ocellus"))
 					{
-						bossDef -= BossInfo.getBaseDefence(boss) * .15;
+						bossDef -= getBaseDef() * .15;
 					}
 					else
 					{
-						bossDef -= BossInfo.getBaseDefence(boss) * .05;
+						bossDef -= getBaseDef() * .05;
 					}
 				}
 				break;
@@ -749,7 +747,7 @@ public class DefenceTrackerPlugin extends Plugin
 				break;
 			case BONE_DAGGER:
 			case DORGESHUUN_CROSSBOW:
-				if (bossDef >= BossInfo.getBaseDefence(boss))
+				if (bossDef >= getBaseDef())
 				{
 					bossDef -= hit;
 				}
@@ -757,9 +755,9 @@ public class DefenceTrackerPlugin extends Plugin
 			case ACCURSED_SCEPTRE:
 				if (hit > 0)
 				{
-					if (bossDef > (BossInfo.getBaseDefence(boss) * .85))
+					if (bossDef > (getBaseDef() * .85))
 					{
-						bossDef = BossInfo.getBaseDefence(boss) * .85;
+						bossDef = getBaseDef() * .85;
 					}
 				}
 				break;
@@ -771,9 +769,27 @@ public class DefenceTrackerPlugin extends Plugin
 				break;
 		}
 
-		BossInfo bossInfo = BossInfo.getBoss(boss);
+		BossInfo bossInfo = getBossInfo();
 
 		bossDef = Math.max(bossDef, (bossInfo != null ? bossInfo.getMinDef() : 0));
+	}
+
+	// Ocellus P1 / P3 / P4 share one name, so its phase comes from ocellusInfo instead of a name lookup
+	private BossInfo getBossInfo()
+	{
+		return boss.equalsIgnoreCase("Ocellus") ? ocellusInfo : BossInfo.getBoss(boss);
+	}
+
+	private double getBaseDef()
+	{
+		BossInfo info = getBossInfo();
+		return info != null ? info.getBaseDef() : 0;
+	}
+
+	private double getBaseMagic()
+	{
+		BossInfo info = getBossInfo();
+		return info != null ? info.getBaseMagic() : 0;
 	}
 
 	private void calculateQueue(int index)
@@ -801,7 +817,7 @@ public class DefenceTrackerPlugin extends Plugin
 	{
 		infoBoxManager.removeInfoBox(box);
 
-		BossInfo bossInfo = BossInfo.getBoss(boss);
+		BossInfo bossInfo = getBossInfo();
 
 		box =
 			new DefenceInfoBox(
